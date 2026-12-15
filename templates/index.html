@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenSpot - Control de Mermas y Fichas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>GreenSpot · Control de Mermas</h1>
+      <p class="subtitle">Recepción de bins, balance de masa y trazabilidad</p>
+    </div>
+    <div id="sesion-info" class="sesion-box">
+      <span id="estado-usuario">Sin sesión iniciada</span>
+      <button id="btn-logout" class="btn btn-secundario oculto" type="button">Salir</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- Tarjeta de Login -->
+    <section id="seccion-login" class="tarjeta">
+      <h2>Iniciar sesión</h2>
+      <p class="ayuda">Prueba con <strong>operario</strong> / <code>1234</code> o <strong>jefe</strong> / <code>admin123</code>.</p>
+      <form id="form-login" class="formulario">
+        <label>
+          Usuario
+          <input type="text" id="login-usuario" required placeholder="Ej: operario" />
+        </label>
+        <label>
+          Contraseña
+          <input type="password" id="login-password" required placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primario">Ingresar</button>
+      </form>
+      <div id="mensaje-login" class="mensaje"></div>
+    </section>
+
+    <!-- Aplicación Principal -->
+    <section id="seccion-app" class="oculto">
+      <p id="aviso-rol" class="ayuda"></p>
+
+      <nav class="tabs">
+        <button class="tab-btn activo" data-tab="tab-bins" type="button">1. Recepción / Bins</button>
+        <button class="tab-btn" data-tab="tab-corridas" type="button">2. Extrusión y Merma</button>
+        <button class="tab-btn" data-tab="tab-reportes" type="button">3. Reportes y Resumen</button>
+        <button class="tab-btn oculto" id="tab-btn-auditoria" data-tab="tab-auditoria" type="button">4. Auditoría / Alertas</button>
+      </nav>
+
+      <!-- Pestaña 1: Bins -->
+      <div id="tab-bins" class="tab-contenido activo">
+        <div class="tarjeta">
+          <h2>Registrar bin / ficha de recepción</h2>
+          <form id="form-bin" class="formulario grid-2">
+            <label>
+              Proveedor
+              <input type="text" id="bin-proveedor" required placeholder="Ej: Resitel / Pesquera Sur" />
+            </label>
+            <label>
+              Tipo de material
+              <select id="bin-material" required>
+                <option value="">Selecciona...</option>
+                <option value="Plástico rígido - Boyas">Plástico rígido - Boyas</option>
+                <option value="Plástico rígido - Flotadores">Plástico rígido - Flotadores</option>
+                <option value="Plástico rígido - Tuberías">Plástico rígido - Tuberías</option>
+                <option value="Plumavit (EPS)">Plumavit (EPS)</option>
+              </select>
+            </label>
+            <label>
+              Peso bruto (kg)
+              <input type="number" step="0.01" id="bin-bruto" required placeholder="Ej: 380" />
+            </label>
+            <label>
+              Tara del contenedor (kg)
+              <input type="number" step="0.01" id="bin-tara" value="30" required />
+            </label>
+            <div class="span-2">
+              <button type="submit" class="btn btn-primario">Guardar bin y generar código</button>
+            </div>
+          </form>
+          <div id="mensaje-bin" class="mensaje"></div>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Últimos bins registrados</h3>
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Proveedor</th>
+                  <th>Material</th>
+                  <th>Bruto (kg)</th>
+                  <th>Tara (kg)</th>
+                  <th>Neto (kg)</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-bins"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestaña 2: Corridas y Merma -->
+      <div id="tab-corridas" class="tab-contenido">
+        <div class="tarjeta">
+          <h2>Registrar corrida de extrusión y merma</h2>
+          <p class="ayuda">Tolerancia de referencia: hasta <strong>8.0%</strong> de merma. Si supera el 8%, debes indicar una causal técnica.</p>
+          <form id="form-corrida" class="formulario grid-2">
+            <label>
+              Bin asociado (opcional)
+              <select id="corrida-bin">
+                <option value="">Sin vincular a bin específico</option>
+              </select>
+            </label>
+            <label>
+              Kilos de entrada (kg)
+              <input type="number" step="0.01" id="corrida-entrada" required placeholder="Ej: 2500" />
+            </label>
+            <label>
+              Kilos de pellet obtenidos (kg)
+              <input type="number" step="0.01" id="corrida-pellet" required placeholder="Ej: 2320" />
+            </label>
+            <label>
+              Causal técnica (obligatoria si la merma supera el 8%)
+              <input type="text" id="corrida-causal" placeholder="Ej: Purga prolongada, mallas obstruidas..." />
+            </label>
+            <div class="span-2">
+              <button type="submit" class="btn btn-primario">Calcular merma y guardar corrida</button>
+            </div>
+          </form>
+          <div id="mensaje-corrida" class="mensaje"></div>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Últimas corridas de extrusión</h3>
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Bin</th>
+                  <th>Entrada (kg)</th>
+                  <th>Pellet (kg)</th>
+                  <th>Merma (%)</th>
+                  <th>Estado</th>
+                  <th>Causal</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-corridas"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestaña 3: Reportes -->
+      <div id="tab-reportes" class="tab-contenido">
+        <div class="tarjeta">
+          <h2>Resumen operativo y reportes</h2>
+          <p id="resumen-metricas" class="ayuda">Cargando indicadores...</p>
+          <p class="ayuda">Descarga un archivo CSV compatible con Excel con el historial de corridas y mermas.</p>
+          <a class="btn btn-primario" href="/api/reporte-csv" download>Descargar reporte CSV (Excel)</a>
+        </div>
+      </div>
+
+      <!-- Pestaña 4: Solo Jefe de Planta -->
+      <div id="tab-auditoria" class="tab-contenido">
+        <div class="tarjeta">
+          <h2>Corridas con alerta de merma (&gt;8%)</h2>
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Entrada (kg)</th>
+                  <th>Pellet (kg)</th>
+                  <th>Merma (%)</th>
+                  <th>Causal</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-alertas-jefe"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Últimos registros de actividad (Auditoría)</h3>
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Acción</th>
+                  <th>Detalle</th>
+                  <th>Rol</th>
+                  <th>Fecha y hora</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-logs-jefe"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

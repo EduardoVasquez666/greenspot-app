@@ -1,0 +1,254 @@
+:root {
+  --verde-oscuro: #1b4332;
+  --verde-medio: #2d6a4f;
+  --verde-claro: #e9f5ee;
+  --fondo: #f4f6f5;
+  --tarjeta: #ffffff;
+  --texto: #1f2933;
+  --muted: #52606d;
+  --borde: #d9e2ec;
+  --ok: #1e7e34;
+  --ok-bg: #e6f4ea;
+  --alerta: #b42318;
+  --alerta-bg: #fef3f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+.topbar {
+  background-color: var(--verde-oscuro);
+  color: #ffffff;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.sesion-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.contenedor {
+  max-width: 960px;
+  margin: 20px auto;
+  padding: 0 16px 32px;
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta h2,
+.tarjeta h3 {
+  margin-top: 0;
+  color: var(--verde-oscuro);
+}
+
+.ayuda {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.span-2 {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: bold;
+  font-size: 0.92rem;
+}
+
+input,
+select {
+  padding: 11px 12px;
+  font-size: 1rem;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--verde-medio);
+  border-color: var(--verde-medio);
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-primario {
+  background-color: var(--verde-medio);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: var(--verde-oscuro);
+}
+
+.btn-secundario {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--texto);
+}
+
+.tab-btn.activo {
+  background-color: var(--verde-claro);
+  border-color: var(--verde-medio);
+  color: var(--verde-oscuro);
+}
+
+.tab-contenido {
+  display: none;
+}
+
+.tab-contenido.activo {
+  display: block;
+}
+
+.mensaje {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  display: none;
+}
+
+.mensaje.ok {
+  display: block;
+  background-color: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid #a3cfbb;
+}
+
+.mensaje.error {
+  display: block;
+  background-color: var(--alerta-bg);
+  color: var(--alerta);
+  border: 1px solid #fecdca;
+}
+
+.tabla-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--borde);
+}
+
+th {
+  background-color: var(--verde-claro);
+  color: var(--verde-oscuro);
+}
+
+.badge-ok {
+  background-color: var(--ok-bg);
+  color: var(--ok);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.badge-alerta {
+  background-color: var(--alerta-bg);
+  color: var(--alerta);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.oculto {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
